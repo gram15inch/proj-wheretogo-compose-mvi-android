@@ -8,7 +8,7 @@ import retrofit2.http.Query
 
 internal interface NavOptionApi {
 
-    @GET("/api/parking/course/{courseId}")
+    @GET("parking/course/{courseId}")
     suspend fun courseParking(
         @Path("courseId") courseId: String,
         @Query("direction") direction: String,

@@ -7,12 +7,12 @@ import retrofit2.http.Header
 
 interface AppApiService {
 
-    @GET("api/app/publicKey")
+    @GET("app/publicKey")
     suspend fun getPublicKey(
         @Header("x-access-key") tokenRequestKey: String
     ): Response<MessageResponse>
 
-    @GET("api/app/publicToken")
+    @GET("app/publicToken")
     suspend fun getPublicToken(
         @Header("x-app-signature") signature: String
     ): Response<MessageResponse>

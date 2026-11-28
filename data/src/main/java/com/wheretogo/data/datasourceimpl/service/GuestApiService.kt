@@ -9,7 +9,7 @@ import retrofit2.http.POST
 
 interface GuestApiService {
 
-    @POST("api/guest/syncUser")
+    @POST("guest/syncUser")
     suspend fun syncUser(
         @Body body: DataSyncToken,
     ): Response<DataResponse<RemoteSyncUser>>

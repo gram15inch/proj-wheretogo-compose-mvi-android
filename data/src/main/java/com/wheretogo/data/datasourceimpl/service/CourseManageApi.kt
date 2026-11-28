@@ -9,15 +9,15 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 
 interface CourseManageApi {
-    @PATCH("api/course/{id}")
+    @PATCH("course/{id}")
     suspend fun edit(
         @Path("id") courseId: String,
         @Body body: CourseEditRequestDto,
     ): Response<Unit>
 
-    @DELETE("api/course/{id}")
+    @DELETE("course/{id}")
     suspend fun delete(@Path("id") courseId: String): Response<Unit>
 
-    @POST("api/course/{id}/report")
+    @POST("course/{id}/report")
     suspend fun report(@Path("id") courseId: String): Response<List<String>>
 }
