@@ -26,6 +26,7 @@ android {
 
 dependencies {
     implementation(project(mapOf("path" to ":domain")))
+    implementation(project(":core:attest"))
 
     // Kotlin (BOM)
     implementation(platform(libs.kotlin.bom))
