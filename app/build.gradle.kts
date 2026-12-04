@@ -92,6 +92,7 @@ dependencies {
     implementation(project(mapOf("path" to ":data")))
     implementation(project(mapOf("path" to ":domain")))
     implementation(project(mapOf("path" to ":core:ui")))
+    implementation(project(":core:attest"))
 
     // Kotlin (BOM)
     implementation(platform(libs.kotlin.bom))

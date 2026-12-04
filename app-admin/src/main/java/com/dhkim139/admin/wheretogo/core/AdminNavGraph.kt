@@ -41,6 +41,7 @@ fun AppNavGraph(
                     navController.toLogin()
                 },
                 onRequestSignOut = { navController.toLogin() },
+                attestToolsEnabled = true,
                 onExit = null,
             )
         }

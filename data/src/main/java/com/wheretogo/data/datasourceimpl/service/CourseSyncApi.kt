@@ -7,7 +7,7 @@ import retrofit2.http.Query
 
 interface CourseSyncApi {
 
-    @GET("api/course/sync")
+    @GET("course/sync")
     suspend fun sync(
         @Query("cursor") cursor: Long,
         @Query("limit") limit: Int?,

@@ -1,6 +1,5 @@
 package com.wheretogo.data.di
 
-import com.wheretogo.data.datasourceimpl.service.AppApiService
 import com.wheretogo.data.datasourceimpl.service.ContentApiService
 import com.wheretogo.data.datasourceimpl.service.CourseManageApi
 import com.wheretogo.data.datasourceimpl.service.CourseSyncApi
@@ -43,12 +42,6 @@ object ApiServiceModule {
     @Provides
     fun provideGuestApiService(@Named("publicRetrofit") retrofit: Retrofit): GuestApiService {
         return retrofit.create(GuestApiService::class.java)
-    }
-
-    @Singleton
-    @Provides
-    fun provideAppApiService(@Named("appRetrofit") retrofit: Retrofit): AppApiService {
-        return retrofit.create(AppApiService::class.java)
     }
 
     @Singleton

@@ -17,33 +17,33 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface ContentApiService {
-    @PATCH("api/content/comment/like")
+    @PATCH("content/comment/like")
     suspend fun like(
         @Body body: ContentLikeRequest
     ): Response<MessageResponse>
 
-    @GET("api/content/comment")
+    @GET("content/comment")
     suspend fun getCommentByGroup(
         @Query("groupId") groupId: String,
     ): Response<DataResponse<List<RemoteComment>>>
 
-    @POST("api/content/comment")
+    @POST("content/comment")
     suspend fun addComment(
         @Body body: CommentCreateContent
     ): Response<MessageResponse>
 
-    @DELETE("api/content/comment")
+    @DELETE("content/comment")
     suspend fun removeComment(
         @Query("groupId") groupId: String,
         @Query("contentId") contentId: String
     ): Response<MessageResponse>
 
-    @POST("api/content/checkpoint")
+    @POST("content/checkpoint")
     suspend fun addCheckPoint(
         @Body body: CheckPointCreateContent
     ): Response<DataResponse<RemoteCheckPoint>>
 
-    @DELETE("api/content/{id}")
+    @DELETE("content/{id}")
     suspend fun removeCheckPoint(
         @Path("id") contentId: String,
         @Query("type") type: String,

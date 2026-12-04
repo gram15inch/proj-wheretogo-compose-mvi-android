@@ -13,11 +13,13 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.messaging.FirebaseMessaging
 import com.google.firebase.storage.FirebaseStorage
+import com.macbook14inch.core.attest.AttestRegistrar
 import com.skt.Tmap.TMapTapi
 import com.wheretogo.domain.model.app.AppBuildConfig
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
@@ -37,6 +39,9 @@ class BaseApplication : Application(), Configuration.Provider, ImageLoaderFactor
     @Inject
     lateinit var imageLoader: ImageLoader
 
+    @Inject lateinit var attestRegistrar: AttestRegistrar
+    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
     override fun newImageLoader(): ImageLoader = imageLoader
 
     override val workManagerConfiguration: Configuration
@@ -55,7 +60,7 @@ class BaseApplication : Application(), Configuration.Provider, ImageLoaderFactor
     }
 
     private fun firebaseInit() {
-        CoroutineScope(Dispatchers.IO).launch {
+        appScope.launch {
             FirebaseApp.initializeApp(this@BaseApplication)
             FirebaseCrashlytics.getInstance().isCrashlyticsCollectionEnabled = buildConfig.isCrashlytics
             FirebaseStorage.getInstance()
@@ -108,8 +113,10 @@ class BaseApplication : Application(), Configuration.Provider, ImageLoaderFactor
     }
 
     private fun appInit(){
-        CoroutineScope(Dispatchers.IO).launch {
+        appScope.launch { attestRegistrar.ensureRegistered() }
+        appScope.launch {
             appMigration.run(BuildConfig.VERSION_NAME)
+
         }
     }
 

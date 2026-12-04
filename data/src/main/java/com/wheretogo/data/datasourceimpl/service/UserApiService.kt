@@ -9,12 +9,12 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 
 interface UserApiService {
-    @DELETE("api/user/{userId}")
+    @DELETE("user/{userId}")
     suspend fun deleteUser(
         @Path("userId") userId: String
     ): Response<MessageResponse>
 
-    @POST("api/user/msgTokenUpdate")
+    @POST("user/msgTokenUpdate")
     suspend fun updateMsgToken(
         @Body body: DataMsgToken
     ): Response<MessageResponse>

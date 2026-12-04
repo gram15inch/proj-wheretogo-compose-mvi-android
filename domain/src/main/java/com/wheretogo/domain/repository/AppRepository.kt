@@ -12,11 +12,6 @@ interface AppRepository {
     suspend fun getSetting(): Result<Settings>
     suspend fun setTutorialStep(step: DriveTutorialStep): Result<Unit>
 
-    // token
-    suspend fun refreshPublicToken(encryptedSignature: String): Result<Unit>
-    suspend fun getPublicToken(): Result<String>
-    suspend fun getPublicKey(): Result<String>
-
     // msg
     val msg: SharedFlow<AppMessage>
     suspend fun sendMsg(msg:AppMessage): Result<Unit>

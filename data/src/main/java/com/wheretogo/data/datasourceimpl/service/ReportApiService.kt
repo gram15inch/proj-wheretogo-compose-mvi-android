@@ -10,12 +10,12 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 
 interface ReportApiService {
-    @GET("api/report/{id}")
+    @GET("report/{id}")
     suspend fun getReport(
         @Path("id") reportId: String
     ): Response<DataResponse<ReportResponse>>
 
-    @POST("api/report/")
+    @POST("report/")
     suspend fun addReport(
         @Body content: ReportCreateContent
     ): Response<DataResponse<String>>

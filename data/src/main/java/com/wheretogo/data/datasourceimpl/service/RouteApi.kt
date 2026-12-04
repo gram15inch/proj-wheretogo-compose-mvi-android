@@ -6,6 +6,6 @@ import retrofit2.http.GET
 import retrofit2.http.Path
 
 interface RouteApi {
-    @GET("api/route/{routeId}/path")
+    @GET("route/{routeId}/path")
     suspend fun path(@Path("routeId") routeId: String): Response<RoutePathResponseDto>
 }

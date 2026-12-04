@@ -2,7 +2,6 @@ package com.wheretogo.data.di
 
 import com.wheretogo.data.datasource.AddressRemoteDatasource
 import com.wheretogo.data.datasource.AppLocalDatasource
-import com.wheretogo.data.datasource.AppRemoteDatasource
 import com.wheretogo.data.datasource.AuthRemoteDatasource
 import com.wheretogo.data.datasource.CheckPointLocalDatasource
 import com.wheretogo.data.datasource.CheckPointRemoteDatasource
@@ -21,7 +20,6 @@ import com.wheretogo.data.datasource.UserLocalDatasource
 import com.wheretogo.data.datasource.UserRemoteDatasource
 import com.wheretogo.data.datasourceimpl.AddressRemoteDatasourceImpl
 import com.wheretogo.data.datasourceimpl.AppLocalDatasourceImpl
-import com.wheretogo.data.datasourceimpl.AppRemoteDatasourceImpl
 import com.wheretogo.data.datasourceimpl.AuthRemoteDatasourceImpl
 import com.wheretogo.data.datasourceimpl.CheckPointLocalDatasourceImpl
 import com.wheretogo.data.datasourceimpl.CheckPointRemoteDatasourceImpl
@@ -73,9 +71,6 @@ abstract class DatasourceModule {
     abstract fun bindRouteLocalDatasource(datasource: RouteLocalDatasourceImpl): RouteLocalDatasource
 
     //remote
-    @Binds
-    abstract fun bindAppRemoteDatasource(datasource: AppRemoteDatasourceImpl): AppRemoteDatasource
-
     @Binds
     abstract fun bindGuestRemoteDatasource(datasource: GuestRemoteDatasourceImpl): GuestRemoteDatasource
 

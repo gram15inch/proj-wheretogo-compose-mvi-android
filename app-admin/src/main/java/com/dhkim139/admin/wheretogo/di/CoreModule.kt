@@ -4,14 +4,11 @@ import android.content.Context
 import androidx.credentials.GetCredentialRequest
 import com.dhkim139.admin.wheretogo.core.AdminNotification
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
-
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import retrofit2.Retrofit
-import javax.inject.Named
 import javax.inject.Singleton
 
 @Module

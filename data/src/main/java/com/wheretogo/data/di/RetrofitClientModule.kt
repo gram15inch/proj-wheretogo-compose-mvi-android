@@ -1,9 +1,9 @@
 package com.wheretogo.data.di
 
+import com.macbook14inch.core.attest.AttestSigningInterceptor
 import com.wheretogo.data.DataBuildConfig
 import com.wheretogo.data.network.PrivateInterceptor
 import com.wheretogo.data.network.PrivateModuleInterceptor
-import com.wheretogo.data.network.PublicInterceptor
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -25,7 +25,7 @@ object RetrofitClientModule {
         coerceInputValues = true
     }
     private val converterFactory = json.asConverterFactory("application/json".toMediaType())
-    
+
     @Singleton
     @Provides
     @Named("naver")
@@ -68,20 +68,6 @@ object RetrofitClientModule {
             .build()
     }
 
-    @Singleton
-    @Provides
-    @Named("appRetrofit")
-    fun provideAppRetrofit(
-        @Named("defaultHttp") client: OkHttpClient,
-        buildConfig: DataBuildConfig
-    ): Retrofit {
-        return Retrofit.Builder()
-            .addConverterFactory(converterFactory)
-            .client(client)
-            .baseUrl(buildConfig.firebaseCloudApiUrl)
-            .build()
-    }
-
     // 모듈용
     @Singleton
     @Provides
@@ -102,26 +88,34 @@ object RetrofitClientModule {
     @Singleton
     @Provides
     @Named("privateHttp")
-    fun providePrivateHttpClient(privateInterceptor: PrivateInterceptor): OkHttpClient {
+    fun providePrivateHttpClient(
+        privateInterceptor: PrivateInterceptor,
+        attestInterceptor: AttestSigningInterceptor
+    ): OkHttpClient {
         return OkHttpClient.Builder()
             .connectTimeout(5, TimeUnit.SECONDS)
             .readTimeout(10, TimeUnit.SECONDS)
             .writeTimeout(10, TimeUnit.SECONDS)
             .callTimeout(30, TimeUnit.SECONDS)
             .addInterceptor(privateInterceptor)
+            .addInterceptor(attestInterceptor)
             .build()
     }
 
     @Singleton
     @Provides
     @Named("privateModuleHttp")
-    fun providePrivateModuleHttpClient(privateModuleInterceptor: PrivateModuleInterceptor): OkHttpClient {
+    fun providePrivateModuleHttpClient(
+        privateModuleInterceptor: PrivateModuleInterceptor,
+        attestInterceptor: AttestSigningInterceptor
+    ): OkHttpClient {
         return OkHttpClient.Builder()
             .connectTimeout(5, TimeUnit.SECONDS)
             .readTimeout(10, TimeUnit.SECONDS)
             .writeTimeout(10, TimeUnit.SECONDS)
             .callTimeout(30, TimeUnit.SECONDS)
             .addInterceptor(privateModuleInterceptor)
+            .addInterceptor(attestInterceptor)
             .build()
     }
 
@@ -129,16 +123,17 @@ object RetrofitClientModule {
     @Singleton
     @Provides
     @Named("publicHttp")
-    fun providePublicHttpClient(publicInterceptor: PublicInterceptor): OkHttpClient {
+    fun providePublicHttpClient(
+        attestInterceptor: AttestSigningInterceptor
+    ): OkHttpClient {
         return OkHttpClient.Builder()
             .connectTimeout(5, TimeUnit.SECONDS)
             .readTimeout(10, TimeUnit.SECONDS)
             .writeTimeout(10, TimeUnit.SECONDS)
             .callTimeout(30, TimeUnit.SECONDS)
-            .addInterceptor(publicInterceptor)
+            .addInterceptor(attestInterceptor)
             .build()
     }
-
 
     @Singleton
     @Provides
